@@ -197,7 +197,7 @@
     <footer class="bg-dark text-light">
         <div class="container">
             <div class="f-items default-padding">
-                <div class="row">
+                <div class="row site-footer-grid">
                     <div class="col-lg-4 col-md-6 item">
                         <div class="f-item about">
                             <img src="{{ $footerLogoPath }}" alt="Logo" style="max-width: 150px; height: auto; object-fit: contain;">
@@ -246,45 +246,76 @@
                         </div>
                     </div>
 
-                    <div class="single-item col-lg-4 col-md-6 item">
-                        <div class="f-item branches">
-                            <div class="branches">
-                                <div class="address">
-                                    <ul>
-                                        <li>
-                                            <div class="icon">
-                                                <i class="flaticon-email"></i>
-                                            </div>
-                                            <div class="info">
-                                                <h5>Email:</h5>
-                                                <span>{{ optional($siteSetting ?? null)->contact_email ?? optional($siteSetting ?? null)->footer_email ?? 'info@lizelsundria.com' }}</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="icon">
-                                                <i class="flaticon-call"></i>
-                                            </div>
-                                            <div class="info">
-                                                <h5>Phone:</h5>
-                                                @php
-                                                    $publicPhones = explode(' / ', \App\Support\ContactPhoneFormatter::resolve($siteSetting ?? null));
-                                                    $whatsappNumber = config('homecare.whatsapp_number');
-                                                @endphp
-                                                <span>
-                                                    @foreach ($publicPhones as $publicPhone)
-                                                        @unless ($loop->first) / @endunless
-                                                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $publicPhone) }}">{{ $publicPhone }}</a>
-                                                    @endforeach
-                                                </span>
-                                                @if (is_string($whatsappNumber) && preg_match('/\A[1-9][0-9]{6,14}\z/', $whatsappNumber))
-                                                    <a href="https://wa.me/{{ $whatsappNumber }}">WhatsApp Homecare</a>
-                                                @endif
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
+                    <div class="col-lg-4 col-md-6 site-footer-address-column">
+                        <div class="site-footer-row site-footer-meta">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <div>
+                                <p>Address</p>
+                                <address class="site-footer-address">4b Beccles Lane, Brookfields, Freetown, Sierra Leone</address>
                             </div>
                         </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 site-footer-website-column">
+                        <div class="site-footer-row site-footer-meta">
+                            <i class="fas fa-globe" aria-hidden="true"></i>
+                            <div>
+                                <p>Website</p>
+                                <a href="https://lizelsundria.com">https://lizelsundria.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="single-item col-lg-4 col-md-6 item site-footer-contact-column">
+                        @php
+                            $footerContactEmail = optional($siteSetting ?? null)->contact_email ?? optional($siteSetting ?? null)->footer_email ?? 'info@lizelsundria.com';
+                            $publicPhones = explode(' / ', \App\Support\ContactPhoneFormatter::resolve($siteSetting ?? null));
+                            $whatsappNumber = config('homecare.whatsapp_number');
+                            $hotlineDigits = '23278100017';
+                            $publicPhones = collect($publicPhones)->sortBy(
+                                fn ($phone) => preg_replace('/[^0-9]/', '', $phone) !== $hotlineDigits
+                            );
+                            $hasHomecareWhatsApp = is_string($whatsappNumber) && preg_match('/\A[1-9][0-9]{6,14}\z/', $whatsappNumber);
+                        @endphp
+                        <section class="site-footer-contact" aria-labelledby="site-footer-contact-title">
+                            <div>
+                                <h2 id="site-footer-contact-title">Contact</h2>
+                                <div class="site-footer-row">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    <div>
+                                        <p>Email</p>
+                                        <a href="mailto:{{ $footerContactEmail }}">{{ $footerContactEmail }}</a>
+                                    </div>
+                                </div>
+                                <div class="site-footer-row">
+                                    <i class="fas fa-phone" aria-hidden="true"></i>
+                                    <div>
+                                        @foreach ($publicPhones as $publicPhone)
+                                            @php
+                                                $telephone = preg_replace('/[^0-9+]/', '', $publicPhone);
+                                                $digits = ltrim($telephone, '+');
+                                                $isWhatsAppContact = $hasHomecareWhatsApp && $digits === $whatsappNumber;
+                                                $isHotline = $digits === $hotlineDigits;
+                                            @endphp
+                                            <p>{{ $isWhatsAppContact ? 'WhatsApp' : ($isHotline ? 'Urgent Care Hotline' : 'General Phone') }}</p>
+                                            <a @class(['site-footer-hotline' => $isHotline])
+                                                href="{{ $isWhatsAppContact ? 'https://wa.me/' . $digits : 'tel:' . $telephone }}">{{ $publicPhone }}</a>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="site-footer-row">
+                                <i class="far fa-clock" aria-hidden="true"></i>
+                                <div>
+                                    <p>Opening Hours</p>
+                                    <dl class="site-footer-hours">
+                                        @foreach (config('site.website_opening_hours') as $day => $hours)
+                                            <dt @class(['site-footer-holiday-hours' => $day === 'Sundays & Holidays'])>{{ $day }}</dt>
+                                            <dd @class(['site-footer-holiday-hours' => $day === 'Sundays & Holidays'])>{{ $hours }}</dd>
+                                        @endforeach
+                                    </dl>
+                                </div>
+                            </div>
+                        </section>
                     </div>
 
                 </div>

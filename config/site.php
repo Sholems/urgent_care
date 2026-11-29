@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'website_opening_hours' => [
+        'Monday - Friday' => '8am - 4pm',
+        'Saturday' => '10am - 4pm',
+        'Sundays & Holidays' => 'On emergencies & appointments',
+    ],
     /*
     |--------------------------------------------------------------------------
     | Default public contact phone(s)

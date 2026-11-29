@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'whatsapp_number' => env('HOMECARE_WHATSAPP_NUMBER'),
+    'whatsapp_number' => env('HOMECARE_WHATSAPP_NUMBER', '23272735530'),
 
     'services' => [
         'elderly-care' => 'Elderly care',

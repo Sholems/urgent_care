@@ -12,7 +12,7 @@
             $experience = $doctor->experience ?? 0;
         @endphp
         
-        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4 doctor-card"
+        <div class="doctor-card"
             data-name="{{ strtolower($doctor->name ?? '') }}"
             data-specialty="{{ strtolower($firstCategory) }}"
             data-price="{{ $price }}"
@@ -22,56 +22,7 @@
             data-longitude="{{ $doctor->longitude ?? 0 }}"
             data-availability='{{ json_encode($doctor->availability ?? []) }}'>
             
-            <div class="doctor-card-inner">
-                <!-- Doctor Photo -->
-                <div class="doctor-photo">
-                    @if ($doctor->photo)
-                        <img src="{{ $doctor->photo }}" alt="{{ $doctor->name }}" class="doctor-image">
-                    @else
-                        <img src="{{ asset('img/800x800.png') }}" alt="{{ $doctor->name }}" class="doctor-image">
-                    @endif
-                </div>
-
-                <!-- Doctor Info -->
-                <div class="doctor-info">
-                    <h4 class="doctor-name">{{ $doctor->name ?? 'Dr. Unknown' }}</h4>
-                    @if ($firstCategory !== '')
-                        <p class="doctor-specialty">{{ $firstCategory }}</p>
-                    @endif
-                    
-                    
-                    
-                    <!-- Experience -->
-                    @if($experience > 0)
-                        <div class="doctor-experience mb-2">
-                            <i class="fas fa-briefcase-medical me-1"></i>
-                            {{ trans_choice(':count year of experience|:count years of experience', $experience) }}
-                        </div>
-                    @endif
-                    
-                    <!-- Location -->
-                    @if(!empty($doctor->city))
-                        <div class="doctor-location mb-2">
-                            <i class="fas fa-map-marker-alt me-1"></i>
-                            {{ $doctor->city }}
-                        </div>
-                    @endif
-
-                    <!-- Doctor Footer -->
-                    <div class="doctor-footer">
-                        <!-- Price -->
-                        <div class="price">
-                            <span class="price-label">Consultation Fee</span>
-                            <div class="price-amount">${{ number_format($doctor->price) }}</div>
-                        </div>
-                        
-                        <!-- View Profile Button -->
-                        <a href="{{ route('doctor', $doctor->id) }}" class="btn btn-book">
-                            <i class="fas fa-eye me-1"></i>View Profile
-                        </a>
-                    </div>
-                </div>
-            </div>
+            @include('partials.doctor_profile_card', ['doctor' => $doctor, 'fallbackSpecialty' => $firstCategory])
         </div>
     @endforeach
 @else

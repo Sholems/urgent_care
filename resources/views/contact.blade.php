@@ -2,6 +2,68 @@
 
 @section('title', 'Lizelsundria Urgent Care - Contact')
 
+@push('styles')
+    <style>
+        .contact-us-area .contact-photo-column {
+            padding-inline: 0;
+        }
+
+        .contact-photo-panel {
+            overflow: hidden;
+            border-radius: .875rem;
+            background: #123047;
+        }
+
+        .contact-photo-panel img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .contact-photo-details {
+            display: grid;
+            gap: 1rem 1.5rem;
+            padding: clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .contact-photo-details h3 {
+            margin: 0 0 .375rem;
+            color: #c5e6ef;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .contact-photo-details h3 i {
+            margin-right: .375rem;
+        }
+
+        .contact-photo-details a {
+            display: block;
+            width: fit-content;
+            padding-block: .125rem;
+            color: #fff;
+            overflow-wrap: anywhere;
+            text-decoration: underline;
+            text-underline-offset: .18em;
+        }
+
+        .contact-photo-details a:hover {
+            color: #c5e6ef;
+        }
+
+        .contact-photo-details a:focus-visible {
+            outline: 2px solid #c5e6ef;
+            outline-offset: 3px;
+        }
+
+        @media (min-width: 576px) {
+            .contact-photo-details {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+@endpush
+
 @section('content')
     <!-- Start Breadcrumb
         ============================================= -->
@@ -37,24 +99,22 @@
             <div class="contact-items">
                 <div class="row">
 
-                    <div class="col-lg-7 wow address-box fadeInUp bg-cover"
-                        style="background-image: url({{ asset('img/contact-us.jpg') }});">
-                        <div class="address-info">
-                            <ul>
-                                <li>
-                                    <h5><i class="flaticon-call"></i> Phone</h5>
-                                    <span>
-                                        @foreach (explode(' / ', $contactPhone) as $phone)
-                                            @unless ($loop->first) / @endunless
-                                            <a class="text-white" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ $phone }}</a>
-                                        @endforeach
-                                    </span>
-                                </li>
-                                <li>
-                                    <h5><i class="flaticon-email"></i> Email</h5>
-                                    <span><a class="text-white" href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a></span>
-                                </li>
-                            </ul>
+                    <div class="col-lg-7 contact-photo-column">
+                        <div class="contact-photo-panel">
+                            <img src="{{ asset('img/contact-us.jpg') }}" alt="A doctor speaking with a patient"
+                                width="612" height="408">
+                            <div class="address-info contact-photo-details">
+                                <div>
+                                    <h3><i class="fas fa-phone" aria-hidden="true"></i> Telephone</h3>
+                                    @foreach (explode(' / ', $contactPhone) as $phone)
+                                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ $phone }}</a>
+                                    @endforeach
+                                </div>
+                                <div>
+                                    <h3><i class="fas fa-envelope" aria-hidden="true"></i> Email</h3>
+                                    <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
 

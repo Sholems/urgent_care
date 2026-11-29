@@ -5833,3 +5833,312 @@ footer .footer-bottom p {
   transform: translateY(-8px);
   box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
+
+.site-footer-contact {
+    padding: 1.25rem 1.375rem;
+    border: 1px solid #385574;
+    border-radius: .875rem;
+    background: #112e50;
+}
+
+.site-footer-contact h2 {
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.site-footer-row {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: .75rem;
+    align-items: start;
+    padding-block: .75rem;
+    border-top: 1px solid #385574;
+}
+
+.site-footer-row > i {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: .375rem;
+    background: #21466a;
+    color: #b8e5f2;
+}
+
+.site-footer-row p {
+    margin: 0;
+    color: #b8d5e6;
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.site-footer-contact a,
+.site-footer-meta a {
+    color: #fff;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.site-footer-row a {
+    display: block;
+    padding-block: .25rem;
+}
+
+.site-footer-row a + p {
+    margin-top: .5rem;
+}
+
+.site-footer-contact a:hover,
+.site-footer-meta a:hover {
+    color: #b8e5f2;
+}
+
+.site-footer-contact a:focus-visible,
+.site-footer-meta a:focus-visible {
+    outline: 2px solid #b8e5f2;
+    outline-offset: 3px;
+}
+
+.site-footer-contact .site-footer-hotline {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: .25rem;
+    padding: .375rem .625rem;
+    border-radius: .375rem;
+    background: #b4232c;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-footer-contact .site-footer-hotline:hover {
+    background: #8f1b24;
+    color: #fff;
+    text-decoration: underline;
+}
+
+.doctor-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+.doctor-profile-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: .625rem;
+    border: 1px solid #d7e5ee;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(18, 48, 71, .07);
+}
+
+.doctor-profile-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: .625rem;
+    background: #e5eff5;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.doctor-profile-card-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem .625rem .375rem;
+}
+
+.doctor-profile-card h3 {
+    margin: 0 0 .5rem;
+    color: #123047;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.doctor-profile-card p {
+    margin: 0 0 .625rem;
+    color: #435a6c;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+.doctor-profile-card .doctor-profile-specialization {
+    color: #176477;
+    font-weight: 600;
+}
+
+.doctor-profile-card .doctor-profile-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: auto;
+    padding-top: .375rem;
+    border-top: 1px solid #e0e9ef;
+    color: #12586c;
+    font-weight: 700;
+}
+
+@media (min-width: 576px) {
+    .doctor-profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: none;
+    }
+}
+
+@media (min-width: 992px) {
+    .doctor-profile-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+.doctor-profile-link:hover {
+    text-decoration: underline;
+}
+
+.doctor-profile-link:focus-visible {
+    outline: 2px solid #176477;
+    outline-offset: 3px;
+}
+
+.doctor-listing-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    background: linear-gradient(180deg, #f5fafc 0%, #eaf3f7 100%);
+}
+
+.doctor-listing-header {
+    max-width: 45rem;
+    margin: 0 auto clamp(1.75rem, 4vw, 3rem);
+    text-align: center;
+}
+
+.doctor-listing-header .doctor-listing-label {
+    margin: 0 0 .625rem;
+    color: #176477;
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.doctor-listing-header :is(h1, h2) {
+    margin: 0 0 1rem;
+    color: #123047;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.035em;
+}
+
+.doctor-listing-header > p {
+    margin: 0;
+    color: #3f5667;
+    line-height: 1.7;
+}
+
+.doctor-listing-header > p + p {
+    margin-top: .625rem;
+}
+
+.site-footer-address,
+.site-footer-hours {
+    margin: .25rem 0 0;
+    color: #fff;
+    font-size: .9375rem;
+    line-height: 1.55;
+}
+
+.site-footer-hours {
+    font-size: 1rem;
+}
+
+.site-footer-hours dt {
+    font-weight: 600;
+}
+
+.site-footer-hours dd {
+    margin: 0 0 .5rem;
+}
+
+.site-footer-hours dd:last-child {
+    margin-bottom: 0;
+}
+
+.site-footer-hours .site-footer-holiday-hours {
+    color: #a9e4ff;
+}
+
+.site-footer-meta {
+    margin-top: 1rem;
+}
+
+@media (min-width: 992px) {
+    .site-footer-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-rows: auto 1fr;
+        align-items: start;
+    }
+
+    .site-footer-grid > [class*="col-"] {
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        grid-row: 1;
+    }
+
+    .site-footer-grid > .col-lg-4 {
+        grid-column: span 4;
+    }
+
+    .site-footer-grid > .col-lg-2 {
+        grid-column: span 2;
+    }
+
+    .site-footer-grid > .site-footer-address-column {
+        grid-area: 2 / 1 / 3 / 5;
+    }
+
+    .site-footer-grid > .site-footer-website-column {
+        grid-area: 2 / 5 / 3 / 9;
+    }
+
+    .site-footer-grid > .site-footer-contact-column {
+        grid-area: 1 / 9 / 3 / 13;
+    }
+}
+
+@supports (grid-template-rows: subgrid) {
+    @media (min-width: 992px) {
+        .site-footer-grid > .site-footer-contact-column {
+            display: grid;
+            grid-template-rows: subgrid;
+            align-self: stretch;
+        }
+
+        .site-footer-grid .site-footer-contact {
+            display: grid;
+            grid-row: 1 / -1;
+            grid-template-rows: subgrid;
+        }
+
+        .site-footer-grid .site-footer-meta {
+            margin-top: 0;
+        }
+    }
+}

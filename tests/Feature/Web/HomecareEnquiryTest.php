@@ -43,7 +43,7 @@ class HomecareEnquiryTest extends TestCase
         $this->assertStringContainsString('Care location: Freetown', $contact->description);
     }
 
-    public function test_doctor_with_incomplete_profile_keeps_website_booking_controls(): void
+    public function test_public_doctor_profile_hides_booking_controls_and_placeholder_biography(): void
     {
         $doctor = Doctor::create([
             'name' => 'Dr Preview',
@@ -52,12 +52,21 @@ class HomecareEnquiryTest extends TestCase
             'specialities' => [],
             'biography' => 'Lorem ipsum placeholder biography',
             'price' => 100,
+            'start_time' => '8:00 AM',
+            'end_time' => '6:00 PM',
         ]);
 
         $this->get(route('doctor', $doctor))
             ->assertOk()
-            ->assertSee(route('appointments.book'))
-            ->assertSee('/api/appointments/booked-slots')
+            ->assertSee('Dr Preview')
+            ->assertDontSee('Medical History')
+            ->assertDontSee('Insurance')
+            ->assertDontSee('Available Today')
+            ->assertDontSee('Book Appointment')
+            ->assertDontSee('How to Book an')
+            ->assertDontSee('Make an Appointment')
+            ->assertDontSee(route('appointments.book'))
+            ->assertDontSee('/api/appointments/booked-slots')
             ->assertDontSee('Lorem ipsum placeholder biography');
     }
 

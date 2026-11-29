@@ -13,23 +13,13 @@
 @endsection
 
 @section('content')
-    <div class="breadcrumb-area bg-gradient text-center">
-        <div class="fixed-bg" style="background-image: url({{ asset('img/shape/9.png') }});"></div>
+    <section class="doctor-listing-section" aria-labelledby="doctor-directory-title">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-8 offset-lg-2">
-                    <h1>Find Your Doctor</h1>
-                    <ul class="breadcrumb">
-                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
-                        <li class="active">Doctor</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="team-default-area bg-gray default-padding bottom-less">
-        <div class="container">
+            <header class="doctor-listing-header">
+                <p class="doctor-listing-label">Doctors</p>
+                <h1 id="doctor-directory-title">Find Your Doctor</h1>
+                <p>Search by name or specialty, then open a profile to learn more about the doctor’s clinical background and experience.</p>
+            </header>
             <div class="row mb-4">
                 <div class="col-12">
                     <div class="search-filter-card">
@@ -99,13 +89,13 @@
             </div>
 
             <!-- Doctor Cards -->
-            <div class="team-items text-center">
-                <div class="row g-4" id="doctorsContainer">
+            <div class="team-items">
+                <div class="doctor-profile-grid" id="doctorsContainer">
                     @include('partials.doctor_cards', ['doctors' => $doctors])
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
 
     <!-- Enhanced Filter Modal -->
@@ -763,146 +753,13 @@
             color: var(--white);
         }
 
-        /* Doctor Cards */
-        .doctor-card {
-            transition: all 0.3s ease;
+        #doctorsContainer > :not(.doctor-card) {
+            grid-column: 1 / -1;
         }
 
-        .doctor-card-inner {
-            background: var(--white);
-            border-radius: var(--border-radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .doctor-card-inner:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--primary-color);
-        }
-
-        .doctor-photo {
-            position: relative;
-            overflow: hidden;
-            height: 280px;
-        }
-
-        .doctor-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .doctor-card-inner:hover .doctor-image {
-            transform: scale(1.05);
-        }
-
-        .doctor-badge {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: rgba(0, 123, 255, 0.9);
-            color: var(--white);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(10px);
-            font-size: 1.1rem;
-        }
-
-        .doctor-info {
-            padding: 1.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            text-align: center;
-        }
-
-        .doctor-name {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--dark-color);
-            margin-bottom: 0.5rem;
-            line-height: 1.5rem;
-            text-align: center;
-        }
-
-        .doctor-specialty {
-            color: var(--secondary-color);
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .rating-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .stars {
-            color: var(--warning-color);
-            font-size: 0.9rem;
-        }
-
-        .rating-text {
-            color: var(--secondary-color);
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .doctor-footer {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .price {
-            text-align: center;
-        }
-
-        .price-label {
-            display: block;
-            color: var(--secondary-color);
-            font-size: 0.8rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .price-amount {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--success-color);
-        }
-
-        .btn-book {
-            background: linear-gradient(135deg, var(--primary-color), #0056b3);
-            border: none;
-            color: var(--white);
-            padding: 0.75rem 1.5rem;
-            border-radius: var(--border-radius);
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-book:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow);
-            color: var(--white);
-            background: linear-gradient(135deg, #0056b3, var(--primary-color));
+        #doctorsContainer > .doctor-card {
+            display: grid;
+            min-width: 0;
         }
 
         /* No Results */
@@ -1078,12 +935,6 @@
         }
 
         /* Responsive Design */
-        @media (max-width: 1199px) {
-            .doctor-card {
-                margin-bottom: 2rem;
-            }
-        }
-
         @media (max-width: 991px) {
             .search-filter-card {
                 padding: 1.5rem;
@@ -1108,14 +959,6 @@
                 padding: 1rem;
             }
 
-            .doctor-photo {
-                height: 200px;
-            }
-
-            .doctor-info {
-                padding: 1rem;
-            }
-
             .price-range-wrapper {
                 flex-direction: column;
                 gap: 0.5rem;
@@ -1135,61 +978,6 @@
                 display: none;
             }
 
-            .doctor-name {
-                font-size: 1.1rem;
-            }
-
-            .price-amount {
-                font-size: 1.3rem;
-            }
-        }
-
-        .doctor-card-inner {
-            animation: fadeInUp 0.6s ease forwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .doctor-card[style*="display: none"] {
-            animation: fadeOut 0.3s ease forwards;
-        }
-
-        .doctor-card[style*="display: block"] {
-            animation: fadeIn 0.3s ease forwards;
-        }
-
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            to {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
         }
 
         /* Custom scrollbar for modal */

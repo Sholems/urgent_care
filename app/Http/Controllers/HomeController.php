@@ -18,7 +18,7 @@ class HomeController extends Controller
     public function index()
     {
         $categories = Category::all()->take(4);
-        $doctors = Doctor::all()->take(4);
+        $doctors = Doctor::orderBy('id')->limit(4)->get();
         return view('home', compact('categories', 'doctors'));
     }
 
@@ -99,10 +99,10 @@ class HomeController extends Controller
                     $doctors->orderBy('experience', 'desc');
                     break;
                 default:
-                    $doctors->orderBy('created_at', 'desc');
+                    $doctors->orderBy('id');
             }
         } else {
-            $doctors->orderBy('created_at', 'desc');
+            $doctors->orderBy('id');
         }
     
         // --- Get results ---
