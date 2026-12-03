@@ -5834,94 +5834,6 @@ footer .footer-bottom p {
   box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
-.site-footer-contact {
-    padding: 1.25rem 1.375rem;
-    border: 1px solid #385574;
-    border-radius: .875rem;
-    background: #112e50;
-}
-
-.site-footer-contact h2 {
-    margin: 0 0 1rem;
-    color: #fff;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.site-footer-row {
-    display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr);
-    gap: .75rem;
-    align-items: start;
-    padding-block: .75rem;
-    border-top: 1px solid #385574;
-}
-
-.site-footer-row > i {
-    display: grid;
-    width: 2rem;
-    height: 2rem;
-    place-items: center;
-    border-radius: .375rem;
-    background: #21466a;
-    color: #b8e5f2;
-}
-
-.site-footer-row p {
-    margin: 0;
-    color: #b8d5e6;
-    font-size: .8125rem;
-    font-weight: 700;
-    line-height: 1.5;
-}
-
-.site-footer-contact a,
-.site-footer-meta a {
-    color: #fff;
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: .18em;
-}
-
-.site-footer-row a {
-    display: block;
-    padding-block: .25rem;
-}
-
-.site-footer-row a + p {
-    margin-top: .5rem;
-}
-
-.site-footer-contact a:hover,
-.site-footer-meta a:hover {
-    color: #b8e5f2;
-}
-
-.site-footer-contact a:focus-visible,
-.site-footer-meta a:focus-visible {
-    outline: 2px solid #b8e5f2;
-    outline-offset: 3px;
-}
-
-.site-footer-contact .site-footer-hotline {
-    width: fit-content;
-    max-width: 100%;
-    margin-top: .25rem;
-    padding: .375rem .625rem;
-    border-radius: .375rem;
-    background: #b4232c;
-    color: #fff;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.site-footer-contact .site-footer-hotline:hover {
-    background: #8f1b24;
-    color: #fff;
-    text-decoration: underline;
-}
-
 .doctor-profile-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -6055,90 +5967,167 @@ footer .footer-bottom p {
     margin-top: .625rem;
 }
 
-.site-footer-address,
-.site-footer-hours {
-    margin: .25rem 0 0;
-    color: #fff;
-    font-size: .9375rem;
+.clinic-footer {
+    background: linear-gradient(120deg, #102d48, #0b2035 70%);
+    border-top: 4px solid #8bc641;
+    color: #cfdeeb;
+    font-size: 15px;
     line-height: 1.55;
 }
 
-.site-footer-hours {
-    font-size: 1rem;
+.clinic-footer-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .85fr 1fr 1.15fr;
+    gap: clamp(20px, 3vw, 42px);
+    padding: 54px 0 38px;
 }
 
-.site-footer-hours dt {
+.clinic-footer-grid > * {
+    min-width: 0;
+}
+
+.clinic-footer h2,
+.clinic-footer h3 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 16px;
+}
+
+.clinic-footer h3 {
+    font-size: 16px;
+    margin: 24px 0 10px;
+}
+
+.clinic-footer p,
+.clinic-footer address {
+    color: inherit;
+    margin: 0 0 8px;
+}
+
+.clinic-footer ul,
+.clinic-footer dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.clinic-footer li + li {
+    margin-top: 8px;
+}
+
+.clinic-footer a {
+    color: #e4f3ff;
+    overflow-wrap: anywhere;
+}
+
+.clinic-footer a:hover,
+.clinic-footer a:focus-visible {
+    color: #a6ddff;
+    text-decoration: underline;
+}
+
+.clinic-footer a:focus-visible {
+    outline: 2px solid #a6ddff;
+    outline-offset: 4px;
+}
+
+.clinic-footer .clinic-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 132px;
+    max-width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.clinic-footer .clinic-footer-logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 84px;
+    margin: 0;
+    object-fit: contain;
+}
+
+.clinic-footer-hours div + div {
+    margin-top: 10px;
+}
+
+.clinic-footer-hours dt {
+    font-weight: 700;
+}
+
+.clinic-footer-hours dd {
+    margin: 0;
+}
+
+.clinic-footer-hours .clinic-footer-holiday {
+    color: #a6ddff;
+}
+
+.clinic-footer-contact a {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.clinic-footer-contact span {
+    display: block;
+    font-size: 14px;
     font-weight: 600;
 }
 
-.site-footer-hours dd {
-    margin: 0 0 .5rem;
+.clinic-footer-contact .clinic-footer-hotline {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: #a91f36;
+    color: #fff;
 }
 
-.site-footer-hours dd:last-child {
-    margin-bottom: 0;
+.clinic-footer-contact .clinic-footer-hotline:hover,
+.clinic-footer-contact .clinic-footer-hotline:focus-visible {
+    background: #87172a;
+    color: #fff;
 }
 
-.site-footer-hours .site-footer-holiday-hours {
-    color: #a9e4ff;
+.clinic-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    border-top: 1px solid #436078;
+    padding: 18px 0;
+    font-size: 14px;
 }
 
-.site-footer-meta {
-    margin-top: 1rem;
+.clinic-footer-bottom p {
+    margin: 0;
 }
 
-@media (min-width: 992px) {
-    .site-footer-grid {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        grid-template-rows: auto 1fr;
-        align-items: start;
-    }
-
-    .site-footer-grid > [class*="col-"] {
-        width: auto;
-        max-width: none;
-        min-width: 0;
-        grid-row: 1;
-    }
-
-    .site-footer-grid > .col-lg-4 {
-        grid-column: span 4;
-    }
-
-    .site-footer-grid > .col-lg-2 {
-        grid-column: span 2;
-    }
-
-    .site-footer-grid > .site-footer-address-column {
-        grid-area: 2 / 1 / 3 / 5;
-    }
-
-    .site-footer-grid > .site-footer-website-column {
-        grid-area: 2 / 5 / 3 / 9;
-    }
-
-    .site-footer-grid > .site-footer-contact-column {
-        grid-area: 1 / 9 / 3 / 13;
+@media (max-width: 991px) {
+    .clinic-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@supports (grid-template-rows: subgrid) {
-    @media (min-width: 992px) {
-        .site-footer-grid > .site-footer-contact-column {
-            display: grid;
-            grid-template-rows: subgrid;
-            align-self: stretch;
-        }
+@media (max-width: 575px) {
+    .clinic-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        padding: 32px 0;
+    }
 
-        .site-footer-grid .site-footer-contact {
-            display: grid;
-            grid-row: 1 / -1;
-            grid-template-rows: subgrid;
-        }
-
-        .site-footer-grid .site-footer-meta {
-            margin-top: 0;
-        }
+    .clinic-footer-grid > * + * {
+        border-top: 1px solid #436078;
+        padding-top: 22px;
     }
 }

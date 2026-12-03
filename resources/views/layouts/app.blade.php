@@ -26,7 +26,7 @@
     <link href="{{ asset('css/owl.theme.default.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/animate.css') }}" rel="stylesheet">
     <link href="{{ asset('css/bootsnav.css') }}" rel="stylesheet">
-    <link href="{{ asset('style.css') }}" rel="stylesheet">
+    <link href="{{ asset('style.css') }}?v={{ filemtime(public_path('style.css')) }}" rel="stylesheet">
     <link href="{{ asset('css/responsive.css') }}" rel="stylesheet">
 
     <!-- Google Fonts -->
@@ -194,144 +194,96 @@
         @yield('content')
     </main>
 
-    <footer class="bg-dark text-light">
+    <footer class="clinic-footer">
+        @php
+            $footerContactEmail = ($siteSetting ?? null)?->contact_email ?? ($siteSetting ?? null)?->footer_email ?? 'info@lizelsundria.com';
+            $publicPhones = explode(' / ', \App\Support\ContactPhoneFormatter::resolve($siteSetting ?? null));
+            $whatsappNumber = config('homecare.whatsapp_number');
+            $hotlineDigits = '23278100017';
+            $publicPhones = collect($publicPhones)->sortBy(
+                fn ($phone) => match (preg_replace('/[^0-9]/', '', $phone)) {
+                    $hotlineDigits => 0,
+                    $whatsappNumber => 1,
+                    default => 2,
+                }
+            );
+            $hasHomecareWhatsApp = is_string($whatsappNumber) && preg_match('/\A[1-9][0-9]{6,14}\z/', $whatsappNumber);
+        @endphp
+
         <div class="container">
-            <div class="f-items default-padding">
-                <div class="row site-footer-grid">
-                    <div class="col-lg-4 col-md-6 item">
-                        <div class="f-item about">
-                            <img src="{{ $footerLogoPath }}" alt="Logo" style="max-width: 150px; height: auto; object-fit: contain;">
-                            <p>
-                                Our platform connects patients with experienced and qualified doctors across multiple
-                                specialties. From cardiology and neurology to orthopedics and ENT, you can easily find
-                                the right doctor.
-                            </p>
-                            
-                        </div>
-                    </div>
+            <div class="clinic-footer-grid">
+                <section class="clinic-footer-brand">
+                    <a class="clinic-footer-logo" href="{{ route('home') }}">
+                        <img src="{{ $footerLogoPath }}" alt="Lizelsundria Urgent Care">
+                    </a>
+                    <h2>Lizelsundria Urgent Care</h2>
+                    <p>Our platform connects patients with experienced and qualified doctors across multiple specialties.
+                        From cardiology and neurology to orthopedics and ENT, you can easily find the right doctor.</p>
+                </section>
 
-                    <div class="single-item col-lg-2 col-md-6 item">
-                        <div class="f-item link">
-                            <h4 class="widget-title">Department</h4>
-                            <ul>
-                                @foreach (($categories ?? []) as $category)
-                                    <li>
-                                        <a href="{{ route('department') }}">{{ $category->name }}</a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
+                <nav class="clinic-footer-links" aria-labelledby="footer-links-title">
+                    <h2 id="footer-links-title">Explore the website</h2>
+                    <ul>
+                        <li><a href="{{ route('home') }}">Home</a></li>
+                        <li><a href="{{ route('department') }}">Departments</a></li>
+                        <li><a href="{{ route('doctors') }}">Doctors</a></li>
+                        <li><a href="{{ route('contact') }}">Contact Us</a></li>
+                    </ul>
+                    @if (count($categories ?? []))
+                        <h3>Specialties</h3>
+                        <ul>
+                            @foreach ($categories as $category)
+                                <li><a href="{{ route('department') }}">{{ $category->name }}</a></li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </nav>
 
-                    <div class="single-item col-lg-2 col-md-6 item">
-                        <div class="f-item link">
-                            <h4 class="widget-title">Usefull Links</h4>
-                            <ul>
-                                <li>
-                                    <a href="{{ route('home') }}">Home</a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('department') }}">Departments</a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('doctors') }}">Doctors</a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('contact') }}">Contact</a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('privacy-policy') }}">Privacy Policy</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 site-footer-address-column">
-                        <div class="site-footer-row site-footer-meta">
-                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                            <div>
-                                <p>Address</p>
-                                <address class="site-footer-address">4b Beccles Lane, Brookfields, Freetown, Sierra Leone</address>
+                <section aria-labelledby="footer-visit-title">
+                    <h2 id="footer-visit-title">Visit the clinic</h2>
+                    <address>4b Beccles Lane, Brookfields,<br> Freetown, Sierra Leone</address>
+                    <h3>Opening hours</h3>
+                    <dl class="clinic-footer-hours">
+                        @foreach (config('site.website_opening_hours') as $day => $hours)
+                            <div @class(['clinic-footer-holiday' => $day === 'Sundays & Holidays'])>
+                                <dt>{{ $day }}</dt>
+                                <dd>{{ $hours }}</dd>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 site-footer-website-column">
-                        <div class="site-footer-row site-footer-meta">
-                            <i class="fas fa-globe" aria-hidden="true"></i>
-                            <div>
-                                <p>Website</p>
-                                <a href="https://lizelsundria.com">https://lizelsundria.com</a>
-                            </div>
-                        </div>
-                    </div>
+                        @endforeach
+                    </dl>
+                </section>
 
-                    <div class="single-item col-lg-4 col-md-6 item site-footer-contact-column">
-                        @php
-                            $footerContactEmail = optional($siteSetting ?? null)->contact_email ?? optional($siteSetting ?? null)->footer_email ?? 'info@lizelsundria.com';
-                            $publicPhones = explode(' / ', \App\Support\ContactPhoneFormatter::resolve($siteSetting ?? null));
-                            $whatsappNumber = config('homecare.whatsapp_number');
-                            $hotlineDigits = '23278100017';
-                            $publicPhones = collect($publicPhones)->sortBy(
-                                fn ($phone) => preg_replace('/[^0-9]/', '', $phone) !== $hotlineDigits
-                            );
-                            $hasHomecareWhatsApp = is_string($whatsappNumber) && preg_match('/\A[1-9][0-9]{6,14}\z/', $whatsappNumber);
-                        @endphp
-                        <section class="site-footer-contact" aria-labelledby="site-footer-contact-title">
-                            <div>
-                                <h2 id="site-footer-contact-title">Contact</h2>
-                                <div class="site-footer-row">
-                                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                                    <div>
-                                        <p>Email</p>
-                                        <a href="mailto:{{ $footerContactEmail }}">{{ $footerContactEmail }}</a>
-                                    </div>
-                                </div>
-                                <div class="site-footer-row">
-                                    <i class="fas fa-phone" aria-hidden="true"></i>
-                                    <div>
-                                        @foreach ($publicPhones as $publicPhone)
-                                            @php
-                                                $telephone = preg_replace('/[^0-9+]/', '', $publicPhone);
-                                                $digits = ltrim($telephone, '+');
-                                                $isWhatsAppContact = $hasHomecareWhatsApp && $digits === $whatsappNumber;
-                                                $isHotline = $digits === $hotlineDigits;
-                                            @endphp
-                                            <p>{{ $isWhatsAppContact ? 'WhatsApp' : ($isHotline ? 'Urgent Care Hotline' : 'General Phone') }}</p>
-                                            <a @class(['site-footer-hotline' => $isHotline])
-                                                href="{{ $isWhatsAppContact ? 'https://wa.me/' . $digits : 'tel:' . $telephone }}">{{ $publicPhone }}</a>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="site-footer-row">
-                                <i class="far fa-clock" aria-hidden="true"></i>
-                                <div>
-                                    <p>Opening Hours</p>
-                                    <dl class="site-footer-hours">
-                                        @foreach (config('site.website_opening_hours') as $day => $hours)
-                                            <dt @class(['site-footer-holiday-hours' => $day === 'Sundays & Holidays'])>{{ $day }}</dt>
-                                            <dd @class(['site-footer-holiday-hours' => $day === 'Sundays & Holidays'])>{{ $hours }}</dd>
-                                        @endforeach
-                                    </dl>
-                                </div>
-                            </div>
-                        </section>
-                    </div>
+                <section class="clinic-footer-contact" aria-labelledby="footer-contact-title">
+                    <h2 id="footer-contact-title">Contact</h2>
+                    <ul>
+                        @foreach ($publicPhones as $publicPhone)
+                            @php
+                                $telephone = preg_replace('/[^0-9+]/', '', $publicPhone);
+                                $digits = ltrim($telephone, '+');
+                                $isWhatsAppContact = $hasHomecareWhatsApp && $digits === $whatsappNumber;
+                                $isHotline = $digits === $hotlineDigits;
+                            @endphp
+                            <li>
+                                <a @class(['clinic-footer-hotline' => $isHotline])
+                                    href="{{ $isWhatsAppContact ? 'https://wa.me/' . $digits : 'tel:' . $telephone }}">
+                                    <span>{{ $isWhatsAppContact ? 'WhatsApp' : ($isHotline ? 'Urgent Care Hotline' : 'General Phone') }}</span>
+                                    {{ $publicPhone }}
+                                </a>
+                            </li>
+                        @endforeach
+                        <li>
+                            <a href="mailto:{{ $footerContactEmail }}"><span>Email</span>{{ $footerContactEmail }}</a>
+                        </li>
+                    </ul>
+                </section>
+            </div>
 
-                </div>
+            <div class="clinic-footer-bottom">
+                <p>Copyright &copy; {{ now()->year }} Lizelsundria Urgent Care</p>
+                <a href="{{ route('privacy-policy') }}">Privacy Policy</a>
+                <p>Powered by <a href="https://www.kugbahost.com" target="_blank" rel="noopener">KugbaHost</a></p>
             </div>
         </div>
-        <!-- Start Footer Bottom -->
-        <div class="footer-bottom">
-            <div class="container">
-            <div class="row align-center">
-                <div class="col-lg-12 text-center">
-                <p>Copyright &copy; 2025. Powered by <a href="https://www.kugbahost.com" target="_blank" rel="noopener">KugbaHost</a></p>
-                </div>
-            </div>
-            </div>
-        </div>
-        <!-- End Footer Bottom -->
     </footer>
     <!-- End Footer -->
 

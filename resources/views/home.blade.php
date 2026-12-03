@@ -23,18 +23,8 @@
             font-size: 1.25rem;
         }
 
-        .doctor-profile-card p,
-        .site-footer-address {
+        .doctor-profile-card p {
             font-size: 1.0625rem;
-        }
-
-        .site-footer-contact h2,
-        footer .widget-title {
-            font-size: 1.375rem;
-        }
-
-        .site-footer-row p {
-            font-size: .9375rem;
         }
 
         .modern-quick-info :is(.small, small) {
